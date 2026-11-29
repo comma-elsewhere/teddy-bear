@@ -5,6 +5,7 @@ extends PanelContainer
 @export var base_label: Label
 @export var hover_label: Label
 @export var play_button: Button
+@export var save_game: SaveGameSettings
 
 func _enter_tree() -> void:
 	if load_save_file and !Settings.save_file_exists:
@@ -25,4 +26,5 @@ func _toggle_visible_label(mouse_hover: bool) -> void:
 func _load_game() -> void:
 	if load_save_file:
 		Settings.load_save_file = true
+	save_game.save_settings()
 	get_tree().change_scene_to_file("res://src/core/main_game/Main.tscn")

@@ -24,8 +24,8 @@ buses/default_bus_layout="uid://k6k15qnaua75"
 
 [autoload]
 
-Settings="*uid://b0nwakb8f8u7f"
 Shaker="*uid://2c2gokpxvdhy"
+Settings="*uid://b7c10pe20psk8"
 
 [display]
 

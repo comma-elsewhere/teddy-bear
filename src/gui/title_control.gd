@@ -1,7 +1,7 @@
 extends Control
 
-@export var open_settings_button: Button
 @export var settings_menu: SettingsMenu
+@export var open_settings_button: Button
 @export var everything_else: Array[Control] = []
 
 func _ready() -> void:

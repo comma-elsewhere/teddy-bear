@@ -6,7 +6,11 @@
 [ext_resource type="AudioStream" uid="uid://b413km3r4q4yn" path="res://assets/sound/music/SoftTissue_TitleScreenBGM.ogg" id="3_jypdy"]
 [ext_resource type="Script" uid="uid://ccphtvvl5ym6x" path="res://src/gui/play_game.gd" id="4_37i70"]
 [ext_resource type="Texture2D" uid="uid://b5cd2ekgnbvh0" path="res://assets/art/temp/waiting_room.png" id="4_do50x"]
+[ext_resource type="Script" uid="uid://bdjke4ea7ticv" path="res://src/utility/systems/save_game_settings.gd" id="7_r7c6i"]
 [ext_resource type="Texture2D" uid="uid://bvcv67ilc8quk" path="res://assets/art/temp/wood_base.png" id="8_j0mpx"]
+[ext_resource type="Script" uid="uid://b7c10pe20psk8" path="res://src/core/autoload/settings.gd" id="9_j0mpx"]
+[ext_resource type="Script" uid="uid://nmgti4nnwjet" path="res://addons/thoth/thoth_serializable.gd" id="9_r7c6i"]
+[ext_resource type="Script" uid="uid://b146xa42md0k3" path="res://addons/thoth/thoth_gamestate.gd" id="10_j0mpx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4qoks"]
 bg_color = Color(0.9544777, 0.7254515, 0.6175496, 1)
@@ -37,7 +41,7 @@ centered = false
 position = Vector2(507.9999, 1028)
 texture = ExtResource("8_j0mpx")
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=827759956 node_paths=PackedStringArray("open_settings_button", "settings_menu", "everything_else")]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=827759956 node_paths=PackedStringArray("settings_menu", "open_settings_button", "everything_else")]
 custom_minimum_size = Vector2(900, 0)
 layout_mode = 3
 anchors_preset = 11
@@ -48,8 +52,8 @@ grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_37i70")
-open_settings_button = NodePath("MarginContainer/VBoxContainer/SettingsButton")
 settings_menu = NodePath("MarginContainer/GameSettings")
+open_settings_button = NodePath("MarginContainer/VBoxContainer/SettingsButton")
 everything_else = [NodePath("MarginContainer/VBoxContainer")]
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=491969686]
@@ -65,7 +69,7 @@ theme_override_constants/margin_top = 100
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer" unique_id=1613872998]
 layout_mode = 2
 
-[node name="NewGame" type="PanelContainer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=1136984592 node_paths=PackedStringArray("base_label", "hover_label", "play_button")]
+[node name="NewGame" type="PanelContainer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=1136984592 node_paths=PackedStringArray("base_label", "hover_label", "play_button", "save_game")]
 custom_minimum_size = Vector2(800, 270)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -75,6 +79,7 @@ script = ExtResource("4_37i70")
 base_label = NodePath("MarginContainer/NewPatient")
 hover_label = NodePath("MarginContainer/PlayLabel")
 play_button = NodePath("PlayNewButton")
+save_game = NodePath("../../../../../SaveGameSettings")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/NewGame" unique_id=1115537382]
 custom_minimum_size = Vector2(250, 0)
@@ -111,7 +116,7 @@ uppercase = true
 layout_mode = 2
 flat = true
 
-[node name="ContinueGame" type="PanelContainer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=717316542 node_paths=PackedStringArray("base_label", "hover_label", "play_button")]
+[node name="ContinueGame" type="PanelContainer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=717316542 node_paths=PackedStringArray("base_label", "hover_label", "play_button", "save_game")]
 custom_minimum_size = Vector2(800, 270)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -122,6 +127,7 @@ load_save_file = true
 base_label = NodePath("MarginContainer/ReturnPatient")
 hover_label = NodePath("MarginContainer/ContinueLabel")
 play_button = NodePath("PlayContinueButton")
+save_game = NodePath("../../../../../SaveGameSettings")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/ContinueGame" unique_id=675004830]
 custom_minimum_size = Vector2(250, 0)
@@ -178,3 +184,22 @@ stream = ExtResource("3_jypdy")
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[node name="SaveGameSettings" type="Node" parent="." unique_id=436892294 node_paths=PackedStringArray("_save_state", "_serializer")]
+script = ExtResource("7_r7c6i")
+_save_state = NodePath("SaveState")
+_serializer = NodePath("Settings/Serializer")
+
+[node name="SaveState" type="Node" parent="SaveGameSettings" unique_id=1341273873]
+script = ExtResource("10_j0mpx")
+metadata/_custom_type_script = "uid://b146xa42md0k3"
+
+[node name="Settings" type="Node" parent="SaveGameSettings" unique_id=651624554]
+script = ExtResource("9_j0mpx")
+
+[node name="Serializer" type="Node" parent="SaveGameSettings/Settings" unique_id=817290613]
+script = ExtResource("9_r7c6i")
+transform = false
+children = false
+variables = Array[String](["language", "master_volume", "music_volume", "sfx_volume", "mute", "resolution", "fullscreen", "dyslexia_font", "subtitles", "camera_shake", "flickering_lights", "click_drag"])
+metadata/_custom_type_script = "uid://nmgti4nnwjet"

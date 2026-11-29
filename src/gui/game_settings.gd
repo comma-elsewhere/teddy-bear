@@ -2,6 +2,7 @@ class_name SettingsMenu
 extends Control
 
 signal close_menu()
+signal save_settings()
 
 const RES_ARRAY: Array[Vector2i] = [Vector2i(2560, 1440), Vector2i(1920, 1080), Vector2i(1366, 768), Vector2i(1280, 720)]
 
@@ -31,8 +32,7 @@ func _ready() -> void:
 	camera_shake_check_box.toggled.connect(_update_camera_shake)
 	flickering_check_box.toggled.connect(_update_flickering_lights)
 	click_drag_check_box.toggled.connect(_update_click_drag)
-	%CloseMenuButton.pressed.connect(save_changes)
-	%CloseMenuButton.button_up.connect(func(): emit_signal("close_menu"))
+	%CloseMenuButton.button_up.connect(func(): emit_signal("close_menu"), emit_signal("save_settings"))
 	
 	await get_tree().process_frame
 	load_settings()
@@ -50,9 +50,6 @@ func load_settings() -> void:
 	camera_shake_check_box.button_pressed = Settings.camera_shake
 	flickering_check_box.button_pressed = Settings.flickering_lights
 	click_drag_check_box.button_pressed = Settings.click_drag
-	
-func save_changes() -> void:
-	Settings.save_settings()
 	
 func _update_langauge(index: int) -> void:
 	Settings.language = index

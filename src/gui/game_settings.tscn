@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://br8j1fk6jsj56"]
 
 [ext_resource type="Script" uid="uid://bqpgceblrd6so" path="res://src/gui/game_settings.gd" id="1_h0auy"]
-[ext_resource type="PackedScene" uid="uid://cgscq3am83h8a" path="res://src/core/autoload/save_game_settings.tscn" id="2_d3pgh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xot5u"]
 bg_color = Color(0.7097258, 0.40174457, 0.43642646, 1)
@@ -358,5 +357,3 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = " X "
-
-[node name="SaveGameSettings" parent="." unique_id=1065294368 instance=ExtResource("2_d3pgh")]

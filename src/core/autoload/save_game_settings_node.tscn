@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cgscq3am83h8a"]
+
+[ext_resource type="Script" uid="uid://bdjke4ea7ticv" path="res://src/utility/systems/save_game_settings.gd" id="1_fhm83"]
+[ext_resource type="Script" uid="uid://b146xa42md0k3" path="res://addons/thoth/thoth_gamestate.gd" id="2_jxycg"]
+[ext_resource type="Script" uid="uid://b7c10pe20psk8" path="res://src/core/autoload/settings.gd" id="3_cnkcc"]
+[ext_resource type="Script" uid="uid://nmgti4nnwjet" path="res://addons/thoth/thoth_serializable.gd" id="4_2oymi"]
+
+[node name="SaveGameSettingsNode" type="Node" unique_id=436892294 node_paths=PackedStringArray("_save_state", "_serializer")]
+script = ExtResource("1_fhm83")
+_save_state = NodePath("SaveState")
+_serializer = NodePath("Settings/Serializer")
+
+[node name="SaveState" type="Node" parent="." unique_id=1341273873]
+script = ExtResource("2_jxycg")
+metadata/_custom_type_script = "uid://b146xa42md0k3"
+
+[node name="Settings" type="Node" parent="." unique_id=651624554]
+script = ExtResource("3_cnkcc")
+
+[node name="Serializer" type="Node" parent="Settings" unique_id=817290613]
+script = ExtResource("4_2oymi")
+transform = false
+children = false
+variables = Array[String](["language", "master_volume", "music_volume", "sfx_volume", "mute", "resolution", "fullscreen", "dyslexia_font", "subtitles", "camera_shake", "flickering_lights", "click_drag"])
+metadata/_custom_type_script = "uid://nmgti4nnwjet"
