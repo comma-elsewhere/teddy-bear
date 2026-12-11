@@ -18,11 +18,7 @@
 [ext_resource type="Script" uid="uid://b146xa42md0k3" path="res://addons/thoth/thoth_gamestate.gd" id="8_r1w42"]
 [ext_resource type="Script" uid="uid://b4ymm0w54n0md" path="res://src/utility/systems/saving_system.gd" id="8_s2wie"]
 [ext_resource type="Script" uid="uid://dra2aecne347o" path="res://src/entities/static_pieces/backdrops/backdrop_bench_bottom.gd" id="9_m1ne5"]
-[ext_resource type="Texture2D" uid="uid://r7vqvl3376ei" path="res://assets/art/objects/washbroad.png" id="10_ibeg0"]
-[ext_resource type="Texture2D" uid="uid://u15rg1aa0jkg" path="res://assets/art/objects/lockbox.png" id="11_4xr8h"]
-[ext_resource type="Texture2D" uid="uid://d4ency8s8fc1e" path="res://assets/art/objects/lockboxdoor.png" id="12_3fskr"]
 [ext_resource type="PackedScene" uid="uid://cc3tyrsoxd7d4" path="res://src/gui/terminal_control.tscn" id="13_mgm8b"]
-[ext_resource type="Texture2D" uid="uid://dtim8au84b5rf" path="res://assets/art/objects/lockboxdooropen.png" id="13_pveoo"]
 [ext_resource type="Texture2D" uid="uid://c21p18c38xb8f" path="res://assets/art/background/bench_table.png" id="14_r1w42"]
 [ext_resource type="Script" uid="uid://blm30lw3rctfx" path="res://src/entities/static_pieces/backdrops/backdrop_bench_top.gd" id="15_5f1oo"]
 [ext_resource type="Texture2D" uid="uid://dk4h2adkby1p2" path="res://assets/art/background/main_room.png" id="16_7oq72"]
@@ -31,11 +27,16 @@
 [ext_resource type="Texture2D" uid="uid://wf3nswpqjghj" path="res://assets/art/objects/medical/hook.png" id="19_pbilr"]
 [ext_resource type="Script" uid="uid://busd3yfk5p1mx" path="res://addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd" id="20_uuaq1"]
 [ext_resource type="Script" uid="uid://27mtc8e83qa4" path="res://src/entities/static_pieces/animation/lights_animation.gd" id="24_5f1oo"]
+[ext_resource type="Texture2D" uid="uid://ccqrkxqg2f527" path="res://assets/art/objects/washboard_2.png" id="24_uuaq1"]
 [ext_resource type="Script" uid="uid://b6tw62q3tbvpk" path="res://src/entities/objects/sticky_bench_area.gd" id="25_dqsg4"]
+[ext_resource type="Texture2D" uid="uid://b23o65dnwewt2" path="res://assets/art/objects/lockbox_1.png" id="25_v4xbi"]
+[ext_resource type="Texture2D" uid="uid://qh3vxc3kb0bk" path="res://assets/art/objects/lockbox_door_closed.png" id="26_t1dsd"]
+[ext_resource type="Texture2D" uid="uid://cnc3apcw1jbs1" path="res://assets/art/objects/lockbox_door_open.png" id="27_08eg8"]
 [ext_resource type="Script" uid="uid://xd0ei8cbqruh" path="res://src/entities/objects/repair/repair_tool.gd" id="27_pveoo"]
 [ext_resource type="Texture2D" uid="uid://bpkyge38ymrf" path="res://assets/art/objects/medical/clamps.png" id="28_r1w42"]
 [ext_resource type="Texture2D" uid="uid://c6xj50234mi30" path="res://assets/art/objects/medical/needleandthread.png" id="29_s2wie"]
 [ext_resource type="Texture2D" uid="uid://dtrro0w8k7i0i" path="res://assets/art/objects/medical/scalpel.png" id="30_7oq72"]
+[ext_resource type="Material" uid="uid://bobwcs1k8st68" path="res://src/shaders/outline.material" id="30_uuaq1"]
 [ext_resource type="Texture2D" uid="uid://cnbbvnc4q4tf0" path="res://assets/art/objects/just_bench.png" id="36_pbilr"]
 [ext_resource type="Texture2D" uid="uid://b7j0nnh7qmv05" path="res://assets/art/objects/just_terminal.png" id="37_uuaq1"]
 [ext_resource type="Texture2D" uid="uid://8drwtamey5ap" path="res://assets/art/objects/just_chute.png" id="38_v4xbi"]
@@ -135,12 +136,13 @@ func _on_click(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 resource_name = "ChuteInteractArea"
 script/source = "extends Area2D
 
-func _enter_tree() -> void:
+func _ready() -> void:
 	body_entered.connect(_clear_toy_body)
-	visibility_changed.connect(_toggle_monitoring)
+	#visibility_changed.connect(_toggle_monitoring)
 
 func _clear_toy_body(body: Node2D) -> void:
-	if body.is_in_group(\"ToyBody\"):
+	if body.is_in_group(\"ToyBody\") and visible:
+		print(\"Get called\")
 		get_tree().call_group(\"ToyMonitor\", \"clear_current_toy\")
 		#set_deferred(\"monitoring\", false) # TEMP
 
@@ -634,9 +636,9 @@ z_index = -50
 
 [node name="Hook" type="Sprite2D" parent="World/StaticRoot" unique_id=6568671]
 z_index = 5
+material = ExtResource("30_uuaq1")
 texture = ExtResource("19_pbilr")
 centered = false
-flip_h = true
 
 [node name="Navigation" type="CanvasGroup" parent="World/StaticRoot" unique_id=395423444]
 z_index = 10
@@ -741,6 +743,7 @@ shape = SubResource("WorldBoundaryShape2D_f745s")
 
 [node name="Darkness" type="CanvasModulate" parent="World/StaticRoot" unique_id=1084638047]
 unique_name_in_owner = true
+top_level = true
 color = Color(0.64029115, 0.73836344, 0.7924484, 1)
 metadata/_edit_lock_ = true
 
@@ -832,9 +835,7 @@ shape = SubResource("CircleShape2D_xot5u")
 [node name="ChuteInteractArea" type="Area2D" parent="World/BackdropSTM/Chute" unique_id=853819401]
 visible = false
 position = Vector2(949, 534)
-collision_layer = 1024
-monitoring = false
-monitorable = false
+collision_mask = 1024
 script = SubResource("GDScript_t6eft")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/BackdropSTM/Chute/ChuteInteractArea" unique_id=101490833]
@@ -846,25 +847,34 @@ unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_pveoo")
 
 [node name="BenchBottom" type="Sprite2D" parent="World/BackdropSTM" unique_id=1291464906]
+visible = false
 texture = ExtResource("8_dqsg4")
 centered = false
 script = ExtResource("9_m1ne5")
 
 [node name="Washbroad" type="Sprite2D" parent="World/BackdropSTM/BenchBottom" unique_id=510708167]
-texture = ExtResource("10_ibeg0")
+material = ExtResource("30_uuaq1")
+position = Vector2(265, 130)
+texture = ExtResource("24_uuaq1")
 centered = false
 
 [node name="Box" type="Sprite2D" parent="World/BackdropSTM/BenchBottom" unique_id=1294081162]
-texture = ExtResource("11_4xr8h")
+material = ExtResource("30_uuaq1")
+position = Vector2(1144, 290)
+texture = ExtResource("25_v4xbi")
 centered = false
 
 [node name="BoxDoorClosed" type="Sprite2D" parent="World/BackdropSTM/BenchBottom" unique_id=1140401405]
-texture = ExtResource("12_3fskr")
+material = ExtResource("30_uuaq1")
+position = Vector2(1120, 420)
+texture = ExtResource("26_t1dsd")
 centered = false
 
 [node name="BoxDoorOpen" type="Sprite2D" parent="World/BackdropSTM/BenchBottom" unique_id=698282114]
 visible = false
-texture = ExtResource("13_pveoo")
+material = ExtResource("30_uuaq1")
+position = Vector2(1698, 470)
+texture = ExtResource("27_08eg8")
 centered = false
 
 [node name="BenchTop" type="Sprite2D" parent="World/BackdropSTM" unique_id=984937443]
@@ -875,7 +885,7 @@ script = ExtResource("15_5f1oo")
 
 [node name="StickyArea" type="Area2D" parent="World/BackdropSTM/BenchTop" unique_id=460934747]
 position = Vector2(1255, 347)
-collision_layer = 2048
+collision_mask = 2048
 input_pickable = false
 monitorable = false
 script = ExtResource("25_dqsg4")
@@ -888,6 +898,8 @@ shape = SubResource("CircleShape2D_f745s")
 [node name="RepairToolForceps" type="Area2D" parent="World/BackdropSTM/BenchTop/ToolMother" unique_id=580307958]
 position = Vector2(851, 939)
 scale = Vector2(0.6, 0.6)
+collision_layer = 129
+collision_mask = 2176
 script = ExtResource("27_pveoo")
 texture = ExtResource("28_r1w42")
 type = 1
@@ -896,6 +908,8 @@ metadata/_custom_type_script = "uid://xd0ei8cbqruh"
 [node name="RepairToolSutures" type="Area2D" parent="World/BackdropSTM/BenchTop/ToolMother" unique_id=361701018]
 position = Vector2(1239, 977)
 scale = Vector2(0.6, 0.6)
+collision_layer = 129
+collision_mask = 2176
 script = ExtResource("27_pveoo")
 texture = ExtResource("29_s2wie")
 metadata/_custom_type_script = "uid://xd0ei8cbqruh"
@@ -903,6 +917,8 @@ metadata/_custom_type_script = "uid://xd0ei8cbqruh"
 [node name="RepairToolScalpel" type="Area2D" parent="World/BackdropSTM/BenchTop/ToolMother" unique_id=640591844]
 position = Vector2(1612, 954)
 scale = Vector2(0.6, 0.6)
+collision_layer = 129
+collision_mask = 2176
 script = ExtResource("27_pveoo")
 texture = ExtResource("30_7oq72")
 type = 3

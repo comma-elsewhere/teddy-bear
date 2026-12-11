@@ -31,6 +31,13 @@ func _ready() -> void:
 		joint.motor_position_damping = 100000
 		_pin_joints.append(joint as RapierPinJoint2D)
 		
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("ui_accept"):
+		#print(_current_collision_layer)
+		#for body in limb_bodies:
+			#for i in [8, 9, 10, 11, 12]:
+				#print(body.get_collision_mask_value(i))
+		
 func _physics_process(_delta: float) -> void:
 	if lerp_body == null:
 		return
@@ -83,8 +90,8 @@ func disable_limbs() -> void:
 		
 func set_collision_mask(mask_layer: int) -> void:
 	for body in limb_bodies:
-		if _current_collision_layer > 0: body.set_collision_mask_value(_current_collision_layer, false)
-		body.set_collision_mask_value(mask_layer, true)
+		if _current_collision_layer > 0: body.set_collision_layer_value(_current_collision_layer, false)
+		body.set_collision_layer_value(mask_layer, true)
 	_current_collision_layer = mask_layer
 	
 func _click_event(viewport: Node, event: InputEvent, _shape_idx: int, body: RapierRigidBody2D) -> void:

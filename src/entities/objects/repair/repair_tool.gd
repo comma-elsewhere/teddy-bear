@@ -1,6 +1,7 @@
 class_name RepairTool
 extends Area2D
 
+const OUTLINE := preload("uid://bobwcs1k8st68")
 const NORMAL_COLOR := Color(1.0, 1.0, 1.0, 1.0)
 const HIGHLIGHT := Color(1.825, 1.825, 1.825, 1.0)
 
@@ -9,12 +10,6 @@ const HIGHLIGHT := Color(1.825, 1.825, 1.825, 1.0)
 
 var _lerp: bool = false
 var _origin := Vector2.ZERO
-
-func _enter_tree() -> void:
-	set_collision_layer_value(1, false)
-	set_collision_mask_value(1, false)
-	set_collision_layer_value(8, true)
-	set_collision_mask_value(8, true)
 
 func _ready() -> void:
 	mouse_entered.connect(_highlight_texture.bind(true))
@@ -52,10 +47,10 @@ func _attempt_repair(area: Area2D) -> void:
 	if area.is_in_group("RepairArea"):
 		area.attempt_repair(type)
 	
-	
 func _generate_collision_from_sprite() -> void:
 	var sprite := Sprite2D.new()
 	sprite.texture = texture
+	sprite.material = OUTLINE
 	add_child(sprite)
 	
 	var collision := CollisionShape2D.new()
