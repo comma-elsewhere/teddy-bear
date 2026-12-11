@@ -1,13 +1,17 @@
 class_name NavArea extends Area2D
 
+signal mouse_event(active: bool, area: String)
 signal area_clicked(index: int)
 
+@export var area_name: String = "None"
 var _collision: Array = []
 
 func _ready() -> void:
 	input_pickable = true
 	add_to_group("NavArea")
 	input_event.connect(_input_event_click)
+	mouse_entered.connect( func(): emit_signal("mouse_event", true, area_name))
+	mouse_exited.connect( func(): emit_signal("mouse_event", false, area_name))
 	
 	_collision.append_array(get_children())
 	

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bqpgceblrd6so" path="res://src/gui/game_settings.gd" id="1_h0auy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xot5u"]
-bg_color = Color(0.7097258, 0.40174457, 0.43642646, 1)
+bg_color = Color(0.21029216, 0.52720886, 0.7787919, 1)
 
 [node name="GameSettings" type="Control" unique_id=762460215]
 layout_mode = 3

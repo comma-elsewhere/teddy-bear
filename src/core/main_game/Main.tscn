@@ -36,6 +36,9 @@
 [ext_resource type="Texture2D" uid="uid://bpkyge38ymrf" path="res://assets/art/objects/medical/clamps.png" id="28_r1w42"]
 [ext_resource type="Texture2D" uid="uid://c6xj50234mi30" path="res://assets/art/objects/medical/needleandthread.png" id="29_s2wie"]
 [ext_resource type="Texture2D" uid="uid://dtrro0w8k7i0i" path="res://assets/art/objects/medical/scalpel.png" id="30_7oq72"]
+[ext_resource type="Texture2D" uid="uid://cnbbvnc4q4tf0" path="res://assets/art/objects/just_bench.png" id="36_pbilr"]
+[ext_resource type="Texture2D" uid="uid://b7j0nnh7qmv05" path="res://assets/art/objects/just_terminal.png" id="37_uuaq1"]
+[ext_resource type="Texture2D" uid="uid://8drwtamey5ap" path="res://assets/art/objects/just_chute.png" id="38_v4xbi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c01mt"]
 size = Vector2(797, 394.5)
@@ -648,6 +651,7 @@ monitoring = false
 monitorable = false
 priority = -20
 script = ExtResource("18_abx1x")
+area_name = "Bench"
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="World/StaticRoot/Navigation/NavAreaTop" unique_id=440067526]
 position = Vector2(0.5, 531.75)
@@ -667,6 +671,7 @@ monitoring = false
 monitorable = false
 priority = -20
 script = ExtResource("18_abx1x")
+area_name = "Terminal"
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="World/StaticRoot/Navigation/NavAreaLeft" unique_id=1177394435]
 position = Vector2(145, 120)
@@ -685,6 +690,7 @@ monitoring = false
 monitorable = false
 priority = -20
 script = ExtResource("18_abx1x")
+area_name = "Chute"
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="World/StaticRoot/Navigation/NavAreaRight" unique_id=813206684]
 position = Vector2(-390, -189)
@@ -840,7 +846,6 @@ unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_pveoo")
 
 [node name="BenchBottom" type="Sprite2D" parent="World/BackdropSTM" unique_id=1291464906]
-visible = false
 texture = ExtResource("8_dqsg4")
 centered = false
 script = ExtResource("9_m1ne5")
@@ -909,7 +914,20 @@ texture = ExtResource("16_7oq72")
 centered = false
 script = ExtResource("17_f1wnm")
 
+[node name="JustBench" type="Sprite2D" parent="World/BackdropSTM/MainRoom" unique_id=1536321519]
+position = Vector2(937, 518)
+texture = ExtResource("36_pbilr")
+
+[node name="JustTerminal" type="Sprite2D" parent="World/BackdropSTM/MainRoom" unique_id=785800346]
+position = Vector2(159, 608)
+texture = ExtResource("37_uuaq1")
+
+[node name="JustChute" type="Sprite2D" parent="World/BackdropSTM/MainRoom" unique_id=2063313489]
+position = Vector2(1511, 298)
+texture = ExtResource("38_v4xbi")
+
 [node name="MainLightingEffects" type="Node2D" parent="World/BackdropSTM/MainRoom" unique_id=746437394]
+z_index = 30
 
 [node name="Flourescent1" type="PointLight2D" parent="World/BackdropSTM/MainRoom/MainLightingEffects" unique_id=1192860752]
 position = Vector2(888.252, 995.0245)
@@ -939,7 +957,7 @@ texture_scale = 4.55
 height = 1024.0
 
 [node name="ChuteLightRed" type="PointLight2D" parent="World/BackdropSTM/MainRoom/MainLightingEffects" unique_id=424376366]
-position = Vector2(1631, 328)
+position = Vector2(1624, 328)
 color = Color(1, 0.116666675, 0, 1)
 energy = 2.0
 range_z_max = -10

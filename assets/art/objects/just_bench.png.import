@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duflvxyhcqkxm"
-path="res://.godot/imported/temp_title.jpg-008fc6556a1e0d1f6da5bfda4200a3e2.ctex"
+uid="uid://cnbbvnc4q4tf0"
+path="res://.godot/imported/just_bench.png-fcff52778a4b5f7adc892d797377bdd6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/temp_title.jpg"
-dest_files=["res://.godot/imported/temp_title.jpg-008fc6556a1e0d1f6da5bfda4200a3e2.ctex"]
+source_file="res://assets/art/objects/just_bench.png"
+dest_files=["res://.godot/imported/just_bench.png-fcff52778a4b5f7adc892d797377bdd6.ctex"]
 
 [params]
 
