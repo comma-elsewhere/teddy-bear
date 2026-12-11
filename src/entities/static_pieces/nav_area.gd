@@ -23,6 +23,6 @@ func toggle_collision(enable_shape_1: bool = true) -> void:
 	_collision[0].disabled = !enable_shape_1
 	_collision[1].disabled = enable_shape_1
 	
-func _input_event_click(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event.is_action_pressed("click"):
+func _input_event_click(viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event.is_action_pressed("click") and !viewport.is_processing_input():
 		area_clicked.emit(get_index())

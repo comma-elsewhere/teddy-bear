@@ -37,6 +37,7 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_released("click"):
 		emit_signal("body_dropped", lerp_body)
 		lerp_body = null
+		get_viewport().set_process_input(false)
 		return
 	_normalize_velocity(0.7)
 	lerp_body.apply_central_force((get_global_mouse_position() - lerp_body.global_position) * LERP_WEIGHT)
@@ -88,7 +89,7 @@ func set_collision_mask(mask_layer: int) -> void:
 	
 func _click_event(viewport: Node, event: InputEvent, _shape_idx: int, body: RapierRigidBody2D) -> void:
 	if event.is_action_pressed("click"):
-		viewport.set_input_as_handled()
+		viewport.set_process_input(true)
 		if lerp_body == null:
 			emit_signal("body_picked", body)
 		lerp_body = body

@@ -18,7 +18,7 @@ func exit_backdrop() -> void:
 		i.material = null
 	
 func _highlight_child(active: bool, area: String) -> void:
-	if !visible:
+	if !visible or get_viewport().is_processing_input():
 		return
 	
 	var sprite: Sprite2D = null
