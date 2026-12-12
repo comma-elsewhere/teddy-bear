@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dkxuppvxoqufx" path="res://src/gui/title_control.gd" id="3_37i70"]
 [ext_resource type="Texture2D" uid="uid://usoggwgfkgi7" path="res://assets/art/temp/bead_maze.png" id="3_ahpve"]
 [ext_resource type="AudioStream" uid="uid://b413km3r4q4yn" path="res://assets/sound/music/SoftTissue_TitleScreenBGM.ogg" id="3_jypdy"]
+[ext_resource type="Material" uid="uid://bobwcs1k8st68" path="res://src/shaders/outline.material" id="3_tytkc"]
 [ext_resource type="Script" uid="uid://ccphtvvl5ym6x" path="res://src/gui/play_game.gd" id="4_37i70"]
 [ext_resource type="Texture2D" uid="uid://b5cd2ekgnbvh0" path="res://assets/art/temp/waiting_room.png" id="4_do50x"]
 [ext_resource type="Texture2D" uid="uid://diipea0ingdmj" path="res://assets/art/temp/plant_trans.png" id="4_tytkc"]
@@ -35,21 +36,25 @@ border_color = Color(0.9676915, 0.80416757, 0.72616893, 1)
 [node name="Root2D" type="Node2D" parent="CanvasLayer" unique_id=1095771565]
 
 [node name="WaitingRoomBG" type="Sprite2D" parent="CanvasLayer/Root2D" unique_id=59096638]
+modulate = Color(0.48364142, 0.45817015, 0.5480686, 1)
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("4_do50x")
 centered = false
 
 [node name="FishTank" type="Sprite2D" parent="CanvasLayer/Root2D" unique_id=1008899093]
 position = Vector2(1311.5, 490.5)
+rotation = 0.08726646
 scale = Vector2(1.4434549, 1.6297662)
 texture = ExtResource("2_uvgwj")
 
 [node name="BeadMazeBase" type="Sprite2D" parent="CanvasLayer/Root2D" unique_id=1124282676]
+material = ExtResource("3_tytkc")
 position = Vector2(379, 728)
 scale = Vector2(2, 2)
 texture = ExtResource("3_ahpve")
 
 [node name="PlantTrans" type="Sprite2D" parent="CanvasLayer/Root2D" unique_id=1304564933]
+material = ExtResource("3_tytkc")
 position = Vector2(1703, 690.25)
 scale = Vector2(1.4073209, 1.4771959)
 texture = ExtResource("4_tytkc")
