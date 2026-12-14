@@ -17,9 +17,9 @@ func _ready() -> void:
 	hide()
 	add_to_group("ToyMonitor")
 	if Settings.dyslexia_font == true:
-		theme = Settings.DYSLEXIA_THEME
+		theme = Style.DYSLEXIA_THEME
 	else:
-		theme = Settings.STANDARD_THEME
+		theme = Style.COMPUTER_THEME
 	
 func clear_current_toy() -> void: # group call function of the "ToyMonitor" Group
 	hide()

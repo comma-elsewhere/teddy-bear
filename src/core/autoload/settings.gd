@@ -1,9 +1,6 @@
 class_name SettingsClass
 extends Node
 
-const DYSLEXIA_THEME := preload("res://src/resources/gui/dyslexia.theme")
-const STANDARD_THEME := preload("res://src/resources/gui/standard.theme")
-
 var save_file_exists: bool
 var load_save_file: bool
 

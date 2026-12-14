@@ -1,13 +1,13 @@
 class_name RepairTool
 extends Area2D
 
-const OUTLINE := preload("uid://bobwcs1k8st68")
 const NORMAL_COLOR := Color(1.0, 1.0, 1.0, 1.0)
 const HIGHLIGHT := Color(1.825, 1.825, 1.825, 1.0)
 
 @export var texture: Texture2D = null
 @export_enum("STITCH", "REMOVE", "WASH", "CUT", "ITEM") var type: int = 0
 
+var sprite: Sprite2D = null
 var _lerp: bool = false
 var _origin := Vector2.ZERO
 
@@ -27,9 +27,9 @@ func _physics_process(delta: float) -> void:
 		return
 	global_position = global_position.lerp(get_global_mouse_position(), 30 * delta)
 	
-func toggle_monitor(enable: bool = true) -> void:
-	set_deferred("monitorable", enable)
-	set_deferred("monitoring", enable)
+#func toggle_monitor(enable: bool = true) -> void:
+#	set_deferred("monitorable", enable)
+#	set_deferred("monitoring", enable)
 	
 func _mouse_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("click"):
@@ -37,10 +37,10 @@ func _mouse_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 		
 func _highlight_texture(highlight: bool) -> void:
 	if highlight:
-		modulate = HIGHLIGHT
+		sprite.material = Style.SQUIGGLE_MAT
 		z_index = 100
 	else:
-		modulate = NORMAL_COLOR
+		sprite.material = Style.OUTLINE_MAT
 		z_index = 0
 	
 func _attempt_repair(area: Area2D) -> void:
@@ -48,9 +48,9 @@ func _attempt_repair(area: Area2D) -> void:
 		area.attempt_repair(type)
 	
 func _generate_collision_from_sprite() -> void:
-	var sprite := Sprite2D.new()
+	sprite = Sprite2D.new()
 	sprite.texture = texture
-	sprite.material = OUTLINE
+	sprite.material = Style.OUTLINE_MAT
 	add_child(sprite)
 	
 	var collision := CollisionShape2D.new()

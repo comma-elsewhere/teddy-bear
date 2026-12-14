@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://br8j1fk6jsj56"]
 
+[ext_resource type="Theme" uid="uid://cf20dnhdsr0gi" path="res://src/resources/gui/menu.theme" id="1_d3pgh"]
 [ext_resource type="Script" uid="uid://bqpgceblrd6so" path="res://src/gui/game_settings.gd" id="1_h0auy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xot5u"]
@@ -11,6 +12,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_d3pgh")
 script = ExtResource("1_h0auy")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=358469933]
@@ -26,7 +30,8 @@ theme_override_constants/margin_right = 40
 
 [node name="TabContainer" type="TabContainer" parent="MarginContainer" unique_id=1415146695]
 layout_mode = 2
-theme_type_variation = &"MenuTab"
+size_flags_horizontal = 17
+size_flags_vertical = 20
 theme_override_styles/panel = SubResource("StyleBoxFlat_xot5u")
 current_tab = 0
 tab_0/title = "KEY_AUDIO_GRAPHIC"
@@ -51,19 +56,20 @@ horizontal_scroll_mode = 0
 custom_minimum_size = Vector2(500, 0)
 propagate_maximum_size = false
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 19
 size_flags_vertical = 0
 theme_override_constants/separation = 20
 
 [node name="AudioControls" type="VBoxContainer" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster" unique_id=1938771344]
 propagate_maximum_size = false
 layout_mode = 2
+size_flags_horizontal = 17
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls" unique_id=81527241]
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 36
 text = "KEY_VOLUME"
 horizontal_alignment = 1
 
@@ -73,7 +79,6 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls/MasterVolume" unique_id=516144022]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
 text = "KEY_MASTER"
 
 [node name="MasterHSlider" type="HSlider" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls/MasterVolume" unique_id=667580017]
@@ -92,7 +97,6 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls/MusicVolume" unique_id=1559529679]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
 text = "KEY_MUSIC"
 
 [node name="MusicHSlider" type="HSlider" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls/MusicVolume" unique_id=982310585]
@@ -111,7 +115,6 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls/SFXVolume" unique_id=1250175460]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
 text = "KEY_SFX"
 
 [node name="SFXHSlider" type="HSlider" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls/SFXVolume" unique_id=1835110861]
@@ -130,7 +133,6 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls/Mute" unique_id=1148167450]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
 text = "KEY_MUTE"
 
 [node name="MuteCheckBox" type="CheckButton" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/AudioControls/Mute" unique_id=263478325]
@@ -141,12 +143,13 @@ size_flags_vertical = 4
 [node name="WindowGraphics" type="VBoxContainer" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster" unique_id=666061198]
 propagate_maximum_size = false
 layout_mode = 2
+size_flags_horizontal = 17
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/WindowGraphics" unique_id=1096629508]
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 36
 text = "KEY_GRAPHICS"
 horizontal_alignment = 1
 
@@ -156,7 +159,6 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/WindowGraphics/Language" unique_id=2040871623]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
 text = "KEY_LANGUAGE"
 
 [node name="LanguageOptionButton" type="OptionButton" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/WindowGraphics/Language" unique_id=135009527]
@@ -177,7 +179,6 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/WindowGraphics/Resolution" unique_id=1449032269]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
 text = "KEY_RESOLUTION"
 
 [node name="ResolutionOptionButton" type="OptionButton" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/WindowGraphics/Resolution" unique_id=1323177228]
@@ -203,7 +204,6 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/WindowGraphics/Fullscreen" unique_id=1573054884]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-theme_type_variation = &"WrittenLabel"
 text = "KEY_FULLSCREEN"
 
 [node name="FullscreenCheckBox" type="CheckButton" parent="MarginContainer/TabContainer/AudioGraphic/ScrollContainer/VBoxMaster/WindowGraphics/Fullscreen" unique_id=370517886]
@@ -230,6 +230,7 @@ horizontal_scroll_mode = 0
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer" unique_id=1751167828]
 propagate_maximum_size = false
 layout_mode = 2
+size_flags_horizontal = 19
 theme_override_constants/separation = 10
 
 [node name="DyslexicFont" type="HBoxContainer" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer" unique_id=1625420382]
@@ -239,7 +240,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_type_variation = &"WrittenLabel"
 text = "KEY_DYSLEXIA"
 
 [node name="DyslexiaCheckBox" type="CheckButton" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer/DyslexicFont" unique_id=2120143551]
@@ -254,7 +254,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_type_variation = &"WrittenLabel"
 text = "KEY_SUBTITLES"
 
 [node name="SubtitlesCheckBox" type="CheckButton" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer/Subtitles" unique_id=921591637]
@@ -269,7 +268,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_type_variation = &"WrittenLabel"
 text = "KEY_CAMERA_SHAKE"
 
 [node name="CameraShakeCheckBox" type="CheckButton" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer/CameraShake" unique_id=1784709545]
@@ -299,7 +297,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_type_variation = &"WrittenLabel"
 text = "KEY_CLICK_DRAG"
 
 [node name="ClickDragCheckBox" type="CheckButton" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer/ClickDrag" unique_id=444568376]
@@ -309,44 +306,34 @@ size_flags_vertical = 4
 
 [node name="StaticTitleDemo" type="Label" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer" unique_id=527423217]
 layout_mode = 2
-size_flags_vertical = 6
-theme_type_variation = &"WrittenLabel"
-theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 20
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 36
 text = "KEY_CW_TITLE"
 
 [node name="ContentWarnings" type="Label" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer" unique_id=1022629396]
 layout_mode = 2
 size_flags_vertical = 6
-theme_type_variation = &"WrittenLabel"
-theme_override_font_sizes/font_size = 18
 text = "KEY_CW_MEDICAL"
 
 [node name="ContentWarnings2" type="Label" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer" unique_id=2128319414]
 layout_mode = 2
 size_flags_vertical = 6
-theme_type_variation = &"WrittenLabel"
-theme_override_font_sizes/font_size = 18
 text = "KEY_CW_DELUSIONS"
 
 [node name="ContentWarnings3" type="Label" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer" unique_id=1414220038]
 layout_mode = 2
 size_flags_vertical = 6
-theme_type_variation = &"WrittenLabel"
-theme_override_font_sizes/font_size = 18
 text = "KEY_CW_DENTAL"
 
 [node name="ContentWarnings4" type="Label" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer" unique_id=539557262]
 layout_mode = 2
 size_flags_vertical = 6
-theme_type_variation = &"WrittenLabel"
-theme_override_font_sizes/font_size = 18
 text = "KEY_CW_CANCER"
 
 [node name="ContentWarnings5" type="Label" parent="MarginContainer/TabContainer/Accessibility/ScrollContainer/VBoxContainer" unique_id=1449740432]
 layout_mode = 2
 size_flags_vertical = 6
-theme_type_variation = &"WrittenLabel"
-theme_override_font_sizes/font_size = 18
 text = "KEY_CW_NEGLECT"
 
 [node name="CloseMenuButton" type="Button" parent="MarginContainer" unique_id=681599763]

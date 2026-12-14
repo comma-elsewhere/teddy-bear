@@ -1,7 +1,5 @@
 extends Backdrop
 
-const OUTLINE_SQUIGGLE := preload("uid://77xld1xfbj3o")
-
 @onready var _nav_mother: CanvasGroup = %StaticRoot/Navigation
 @onready var _bench: Sprite2D = $JustBench
 @onready var _terminal: Sprite2D = $JustTerminal
@@ -12,10 +10,10 @@ func _ready() -> void:
 	for child in _nav_mother.get_children():
 		child.mouse_event.connect(_highlight_child)
 	
-func exit_backdrop() -> void:
+func enter_backdrop() -> void:
 	super()
 	for i in [_bench, _terminal, _chute]:
-		i.material = null
+		i.material = Style.OUTLINE_MAT
 	
 func _highlight_child(active: bool, area: String) -> void:
 	if !visible or get_viewport().is_processing_input():
@@ -30,6 +28,6 @@ func _highlight_child(active: bool, area: String) -> void:
 		sprite = _chute
 		
 	if sprite != null and active:
-		sprite.material = OUTLINE_SQUIGGLE
+		sprite.material = Style.SQUIGGLE_MAT
 	elif sprite != null:
-		sprite.material = null
+		sprite.material = Style.OUTLINE_MAT

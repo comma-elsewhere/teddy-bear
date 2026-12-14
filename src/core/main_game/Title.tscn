@@ -10,24 +10,19 @@
 [ext_resource type="Script" uid="uid://ccphtvvl5ym6x" path="res://src/gui/play_game.gd" id="4_37i70"]
 [ext_resource type="Texture2D" uid="uid://b5cd2ekgnbvh0" path="res://assets/art/temp/waiting_room.png" id="4_do50x"]
 [ext_resource type="Texture2D" uid="uid://diipea0ingdmj" path="res://assets/art/temp/plant_trans.png" id="4_tytkc"]
+[ext_resource type="Theme" uid="uid://cf20dnhdsr0gi" path="res://src/resources/gui/menu.theme" id="6_tytkc"]
 [ext_resource type="Script" uid="uid://bdjke4ea7ticv" path="res://src/utility/systems/save_game_settings.gd" id="7_r7c6i"]
 [ext_resource type="Script" uid="uid://b7c10pe20psk8" path="res://src/core/autoload/settings.gd" id="9_j0mpx"]
 [ext_resource type="Script" uid="uid://nmgti4nnwjet" path="res://addons/thoth/thoth_serializable.gd" id="9_r7c6i"]
 [ext_resource type="Script" uid="uid://b146xa42md0k3" path="res://addons/thoth/thoth_gamestate.gd" id="10_j0mpx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4qoks"]
-bg_color = Color(0.9544777, 0.7254515, 0.6175496, 1)
+bg_color = Color(0.9394557, 0.9394557, 0.9394557, 1)
 corner_radius_top_left = 120
 corner_radius_top_right = 120
 corner_radius_bottom_right = 120
 corner_radius_bottom_left = 120
 shadow_size = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fb62l"]
-bg_color = Color(0.93988734, 0.67055076, 0.53918797, 1)
-border_width_left = 3
-border_width_right = 3
-border_color = Color(0.9676915, 0.80416757, 0.72616893, 1)
 
 [node name="TitleRoot" type="Node" unique_id=1659650039]
 
@@ -60,6 +55,7 @@ scale = Vector2(1.4073209, 1.4771959)
 texture = ExtResource("4_tytkc")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=827759956 node_paths=PackedStringArray("settings_menu", "open_settings_button", "everything_else")]
+modulate = Color(0.6942, 0.8736833, 0.89, 1)
 custom_minimum_size = Vector2(900, 0)
 layout_mode = 3
 anchors_preset = 13
@@ -71,6 +67,7 @@ offset_right = 450.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("6_tytkc")
 script = ExtResource("3_37i70")
 settings_menu = NodePath("MarginContainer/GameSettings")
 open_settings_button = NodePath("MarginContainer/VBoxContainer/SettingsButton")
@@ -101,13 +98,6 @@ hover_label = NodePath("MarginContainer/PlayLabel")
 play_button = NodePath("PlayNewButton")
 save_game = NodePath("../../../../../SaveGameSettings")
 
-[node name="Panel" type="Panel" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/NewGame" unique_id=1115537382]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fb62l")
-
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/NewGame" unique_id=466016639]
 layout_mode = 2
 theme_override_constants/margin_left = 40
@@ -117,7 +107,8 @@ theme_override_constants/margin_bottom = 25
 
 [node name="NewPatient" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/NewGame/MarginContainer" unique_id=651766006]
 layout_mode = 2
-theme_type_variation = &"TitleCardLabel"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 96
 text = "KEY_PATIENT_NEW"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -125,8 +116,9 @@ vertical_alignment = 1
 [node name="PlayLabel" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/NewGame/MarginContainer" unique_id=811527947]
 visible = false
 layout_mode = 2
-theme_type_variation = &"TitleCardLabel"
+theme_type_variation = &"BoldLabel"
 theme_override_fonts/font = ExtResource("2_ycvdl")
+theme_override_font_sizes/font_size = 96
 text = "KEY_GAME_START"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -149,12 +141,6 @@ hover_label = NodePath("MarginContainer/ContinueLabel")
 play_button = NodePath("PlayContinueButton")
 save_game = NodePath("../../../../../SaveGameSettings")
 
-[node name="Panel" type="Panel" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/ContinueGame" unique_id=675004830]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_fb62l")
-
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/ContinueGame" unique_id=1135547173]
 layout_mode = 2
 theme_override_constants/margin_left = 40
@@ -164,7 +150,8 @@ theme_override_constants/margin_bottom = 25
 
 [node name="ReturnPatient" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/ContinueGame/MarginContainer" unique_id=200584683]
 layout_mode = 2
-theme_type_variation = &"TitleCardLabel"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 96
 text = "KEY_PATIENT_RETURN"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -172,7 +159,8 @@ vertical_alignment = 1
 [node name="ContinueLabel" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/ContinueGame/MarginContainer" unique_id=902508319]
 visible = false
 layout_mode = 2
-theme_type_variation = &"TitleCardLabel"
+theme_type_variation = &"BoldLabel"
+theme_override_font_sizes/font_size = 96
 text = "KEY_GAME_CONTINUE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -188,16 +176,29 @@ theme_override_colors/font_color = Color(0, 0.7540001, 0.87, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9666667, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.17799999, 0.6882667, 0.89, 1)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("2_ycvdl")
+theme_override_font_sizes/font_size = 96
+flat = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/SettingsButton" unique_id=1571681850]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -62.5
+offset_right = 256.0
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 96
 text = "KEY_SETTINGS"
-flat = true
 
 [node name="GameSettings" parent="CanvasLayer/Control/MarginContainer" unique_id=762460215 instance=ExtResource("3_01r5e")]
 visible = false
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 
 [node name="TitleMusic" type="AudioStreamPlayer" parent="." unique_id=83364754]
 stream = ExtResource("3_jypdy")

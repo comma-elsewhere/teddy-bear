@@ -26,6 +26,7 @@ buses/default_bus_layout="uid://k6k15qnaua75"
 
 Shaker="*res://addons/shaker/src/Shaker.gd"
 Settings="*uid://b7c10pe20psk8"
+Style="*uid://b0e8lv8yilb7d"
 
 [display]
 

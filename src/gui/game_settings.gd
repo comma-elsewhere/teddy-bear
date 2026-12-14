@@ -85,9 +85,9 @@ func _update_fullscreen(value: bool) -> void:
 func _update_dyslexia(value: bool) -> void:
 	Settings.dyslexia_font = value
 	if value == true:
-		theme = Settings.DYSLEXIA_THEME
+		theme = Style.DYSLEXIA_THEME
 	else:
-		theme = Settings.STANDARD_THEME
+		theme = Style.MENU_THEME
 	
 func _update_subtitles(value: bool) -> void:
 	Settings.subtitles = value
